@@ -159,6 +159,20 @@
         }
       }
     },
+    "dismiss_notification": {
+      "name": "Benachrichtigung verwerfen",
+      "description": "Die wartenden Benachrichtigungen mit diesem Titel verwerfen, wie es die Schaltfläche Verwerfen des Popups täte. Eine angezeigte Benachrichtigung wird geschlossen; andere Popups bleiben.",
+      "fields": {
+        "device": {
+          "name": "Gerät",
+          "description": "Ziel-NSPanel-Gerät. Wenn nicht angegeben, gilt für alle Geräte."
+        },
+        "title": {
+          "name": "Titel",
+          "description": "Genauer Titel der zu verwerfenden Benachrichtigungen."
+        }
+      }
+    },
     "reset_last_interaction": {
       "name": "Letzte Interaktion zurücksetzen",
       "description": "Den Panel-Ruhe-Timer zurücksetzen, als ob der Benutzer es gerade berührt hätte.",

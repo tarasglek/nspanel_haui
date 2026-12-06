@@ -1106,6 +1106,39 @@ def test_timed_popup_expires_closes_and_the_queue_advances(loop_ctrl):
     assert nav.opens[-1][1]["title"] == "Second"
 
 
+def test_dismiss_by_title_closes_the_shown_popup_and_the_queue_advances(loop_ctrl):
+    app, ctrl = loop_ctrl
+    _, _, nav = _queue_player(app)
+    ctrl.add_notification("Door", "open", force_show=True)
+    ctrl.add_notification("Second", "2", force_show=True)
+    first = nav.opens[0][1]
+
+    assert ctrl.dismiss_notifications("Door") == 1
+
+    assert [n.title for n in ctrl.get_notifications()] == ["Second"]
+    assert nav.current is None  # the dismissed popup was closed
+    first["close_callback_fnc"]()  # the page stop calls it in the real flow
+    _advance_timers(app)[0]({})
+    assert nav.opens[-1][1]["title"] == "Second"
+
+
+def test_dismiss_by_title_leaves_another_open_popup_and_other_titles_alone(loop_ctrl):
+    app, ctrl = loop_ctrl
+    _, _, nav = _queue_player(app)
+    ctrl.add_notification("First", "1", force_show=True)
+    ctrl.add_notification("Door", "open")
+    ctrl.add_notification("Door", "still open")
+    shown = nav.current
+
+    assert ctrl.dismiss_notifications("Door") == 2
+    assert ctrl.dismiss_notifications("Door") == 0
+
+    assert [n.title for n in ctrl.get_notifications()] == ["First"]
+    assert nav.current is shown
+    removed = [e for e in app.fire_event_calls if e[1]["state"] == "removed"]
+    assert [e[1]["title"] for e in removed] == ["Door", "Door"]
+
+
 def test_queued_timeout_does_not_disturb_an_open_popup(loop_ctrl):
     app, ctrl = loop_ctrl
     _, _, nav = _queue_player(app)

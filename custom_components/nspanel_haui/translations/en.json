@@ -159,6 +159,20 @@
         }
       }
     },
+    "dismiss_notification": {
+      "name": "Dismiss notification",
+      "description": "Dismiss the queued notifications with this title, as the popup's Dismiss button would. A notification that is on screen closes; other popups stay.",
+      "fields": {
+        "device": {
+          "name": "Device",
+          "description": "Target NSPanel device. If omitted, applies to all devices."
+        },
+        "title": {
+          "name": "Title",
+          "description": "Exact title of the notifications to dismiss."
+        }
+      }
+    },
     "reset_last_interaction": {
       "name": "Reset last interaction",
       "description": "Reset the panel idle timer as if the user just touched it.",

@@ -19,6 +19,7 @@ from .camera import _handle_start_camera_stream, _handle_stop_camera_stream
 from .images import _handle_clear_image, _handle_show_image
 from .panels import (
     _handle_close_panel,
+    _handle_dismiss_notification,
     _handle_idle,
     _handle_open_panel,
     _handle_reset_last_interaction,
@@ -30,6 +31,8 @@ from .schemas import (
     SERVICE_CLEAR_IMAGE_SCHEMA,
     SERVICE_CLOSE_PANEL,
     SERVICE_DEVICE_ONLY_SCHEMA,
+    SERVICE_DISMISS_NOTIFICATION,
+    SERVICE_DISMISS_NOTIFICATION_SCHEMA,
     SERVICE_IDLE,
     SERVICE_OPEN_PANEL,
     SERVICE_OPEN_PANEL_SCHEMA,
@@ -72,6 +75,11 @@ def async_register_services(hass: HomeAssistant) -> None:
         (SERVICE_WAKEUP, SERVICE_DEVICE_ONLY_SCHEMA, _handle_wakeup),
         (SERVICE_IDLE, SERVICE_DEVICE_ONLY_SCHEMA, _handle_idle),
         (SERVICE_SEND_NOTIFICATION, SERVICE_SEND_NOTIFICATION_SCHEMA, _handle_send_notification),
+        (
+            SERVICE_DISMISS_NOTIFICATION,
+            SERVICE_DISMISS_NOTIFICATION_SCHEMA,
+            _handle_dismiss_notification,
+        ),
         (
             SERVICE_RESET_LAST_INTERACTION,
             SERVICE_RESET_LAST_INTERACTION_SCHEMA,

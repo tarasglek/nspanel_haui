@@ -17,6 +17,7 @@ SERVICE_CLOSE_PANEL = "close_panel"
 SERVICE_WAKEUP = "wakeup"
 SERVICE_IDLE = "idle"
 SERVICE_SEND_NOTIFICATION = "send_notification"
+SERVICE_DISMISS_NOTIFICATION = "dismiss_notification"
 SERVICE_RESET_LAST_INTERACTION = "reset_last_interaction"
 SERVICE_UPDATE_TFT = "update_tft"
 SERVICE_UPDATE_FIRMWARE = "update_firmware"
@@ -119,6 +120,12 @@ SERVICE_SEND_NOTIFICATION_SCHEMA = vol.All(
         }
     ),
     _one_picture_source,
+)
+SERVICE_DISMISS_NOTIFICATION_SCHEMA = vol.Schema(
+    {
+        vol.Optional("device", default=None): vol.Any(str, None),
+        vol.Required("title"): cv.string,
+    }
 )
 SERVICE_RESET_LAST_INTERACTION_SCHEMA = vol.Schema(
     {

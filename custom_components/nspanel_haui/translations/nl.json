@@ -159,6 +159,20 @@
         }
       }
     },
+    "dismiss_notification": {
+      "name": "Melding sluiten",
+      "description": "De wachtende meldingen met deze titel sluiten, zoals de knop Sluiten van de pop-up zou doen. Een getoonde melding wordt gesloten; andere pop-ups blijven.",
+      "fields": {
+        "device": {
+          "name": "Apparaat",
+          "description": "Doel-NSPanel-apparaat. Indien weggelaten, geldt voor alle apparaten."
+        },
+        "title": {
+          "name": "Titel",
+          "description": "Exacte titel van de te sluiten meldingen."
+        }
+      }
+    },
     "reset_last_interaction": {
       "name": "Laatste interactie resetten",
       "description": "Reset de inactiviteitstimer van het paneel alsof de gebruiker het zojuist heeft aangeraakt.",

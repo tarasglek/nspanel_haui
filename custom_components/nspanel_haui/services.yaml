@@ -301,6 +301,29 @@ send_notification:
         entity:
           domain: camera
 
+# ── nspanel_haui.dismiss_notification ────────────────────────
+dismiss_notification:
+  name: Dismiss notification
+  description: >-
+    Dismiss the queued notifications with this title, as the popup's Dismiss
+    button would. A notification that is on screen closes; other popups stay.
+  fields:
+    device:
+      name: "Device"
+      description: "Target NSPanel device. If omitted, applies to all devices."
+      required: false
+      selector:
+        device:
+          integration: nspanel_haui
+    title:
+      name: "Title"
+      description: "Exact title of the notifications to dismiss."
+      required: true
+      example: "Doorbell"
+      selector:
+        text:
+          type: text
+
 # ── nspanel_haui.reset_last_interaction ──────────────────────
 reset_last_interaction:
   name: Reset last interaction

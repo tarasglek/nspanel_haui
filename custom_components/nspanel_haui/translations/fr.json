@@ -159,6 +159,20 @@
         }
       }
     },
+    "dismiss_notification": {
+      "name": "Ignorer la notification",
+      "description": "Ignorer les notifications en attente portant ce titre, comme le ferait le bouton Ignorer de la fenêtre. Une notification affichée se ferme ; les autres fenêtres restent.",
+      "fields": {
+        "device": {
+          "name": "Appareil",
+          "description": "Appareil NSPanel cible. S'il est omis, s'applique à tous les appareils."
+        },
+        "title": {
+          "name": "Titre",
+          "description": "Titre exact des notifications à ignorer."
+        }
+      }
+    },
     "reset_last_interaction": {
       "name": "Réinitialiser la dernière interaction",
       "description": "Réinitialiser le minuteur de veille du panneau comme si l'utilisateur venait de le toucher.",

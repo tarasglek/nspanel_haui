@@ -241,7 +241,7 @@ class HAUINotificationController(HAUIBase):
         self._timeout_handles[notif_id] = handle
 
     def _expire_notification(self, notification: Notification, notif_id: str) -> None:
-        """Remove an auto-dismissed notification and un-show its popup if active.
+        """Remove a timed-out or remotely dismissed notification and close its popup.
 
         The popup is closed only when it is *this* notification's popup (a
         queued notification must expire without disturbing another open popup
@@ -254,7 +254,7 @@ class HAUINotificationController(HAUIBase):
         if self._open_popup_notif_id == notif_id:
             navigation = self.app.controller.get("navigation")
             if navigation is not None:
-                self.log("Notification timed out while shown; closing its popup")
+                self.log("Notification removed while shown; closing its popup")
                 navigation.close_panel()
 
     def _start_persistent_alert(self, notification: Notification) -> None:
@@ -297,6 +297,20 @@ class HAUINotificationController(HAUIBase):
                 self._remove(stored)
                 return True
         return False
+
+    def dismiss_notifications(self, title: str) -> int:
+        """Dismiss every queued notification with ``title``, as its Dismiss button would.
+
+        A notification whose popup is on screen takes the popup with it, so
+        the queue player opens the next one; other popups are left alone.
+
+        Returns:
+            int: Number of notifications dismissed
+        """
+        matches = [n for n in self._notifications if n.title == title]
+        for notification in matches:
+            self._expire_notification(notification, notification.notif_id)
+        return len(matches)
 
     def clear_notifications(self) -> None:
         # Neither a pending queue advance nor a notification's timers may

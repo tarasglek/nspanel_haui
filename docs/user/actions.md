@@ -11,6 +11,7 @@ them under **Developer Tools → Actions** (older Home Assistant versions call t
 | Action | What it does |
 |--------|--------------|
 | [`nspanel_haui.send_notification`](#nspanel_hauisend_notification) | Show a notification |
+| [`nspanel_haui.dismiss_notification`](#nspanel_hauidismiss_notification) | Dismiss notifications by title |
 | [`nspanel_haui.open_panel`](#nspanel_hauiopen_panel) | Open a panel |
 | [`nspanel_haui.close_panel`](#nspanel_hauiclose_panel) | Close the current panel |
 | [`nspanel_haui.wakeup`](#nspanel_hauiwakeup) | Wake the display |
@@ -345,6 +346,23 @@ To paint a camera into a rectangle of the current page without a popup, use
 - **Sounds are off by default**; they play when the device's **Sound on notification** setting is on
   ([sounds](editor/device.md#sounds)). A persistent notification repeats its sound every **Persistent
   sound interval** seconds and also opens over the idle page; a `timeout` ends it too.
+
+### `nspanel_haui.dismiss_notification`
+
+Dismisses the queued notifications with a given title, as the popup's **Dismiss** button would — for a
+notification about a state that has ended, such as a door that is closed again. A notification that is
+on screen closes and the next waiting one opens; other popups and panels stay as they are. A title
+that matches nothing does nothing.
+
+| Field | Required | Default | Description |
+|-------|----------|---------|-------------|
+| `title` | yes | — | The exact title of the notifications to dismiss |
+
+```yaml
+action: nspanel_haui.dismiss_notification
+data:
+  title: "Deck heating paused"
+```
 
 #### Preset notification script
 

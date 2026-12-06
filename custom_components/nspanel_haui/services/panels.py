@@ -83,6 +83,13 @@ async def _handle_send_notification(hass: HomeAssistant, call: ServiceCall) -> N
     await _device_action(hass, call, action=_notify_action)
 
 
+async def _handle_dismiss_notification(hass: HomeAssistant, call: ServiceCall) -> None:
+    def _dismiss_action(app: Any, dev_name: str) -> None:
+        app.controller["notification"].dismiss_notifications(call.data["title"])
+
+    await _device_action(hass, call, action=_dismiss_action)
+
+
 async def _handle_reset_last_interaction(hass: HomeAssistant, call: ServiceCall) -> None:
     offset: int = call.data.get("offset", 0)
 

@@ -159,6 +159,20 @@
         }
       }
     },
+    "dismiss_notification": {
+      "name": "Odrzuć powiadomienie",
+      "description": "Odrzuca oczekujące powiadomienia o tym tytule, tak jak przycisk Odrzuć w oknie. Wyświetlane powiadomienie zostaje zamknięte; inne okna pozostają.",
+      "fields": {
+        "device": {
+          "name": "Urządzenie",
+          "description": "Docelowe urządzenie NSPanel. W razie pominięcia, dotyczy wszystkich urządzeń."
+        },
+        "title": {
+          "name": "Tytuł",
+          "description": "Dokładny tytuł powiadomień do odrzucenia."
+        }
+      }
+    },
     "reset_last_interaction": {
       "name": "Resetuj ostatnią interakcję",
       "description": "Zresetuj licznik czasu bezczynności panelu, tak jakby użytkownik właśnie go dotknął.",

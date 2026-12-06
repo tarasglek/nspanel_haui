@@ -280,7 +280,7 @@ class TestRegisterServices:
     def test_registers_all_services(self, mock_hass):
         """All services are registered."""
         async_register_services(mock_hass)
-        assert mock_hass.services.async_register.call_count == 12
+        assert mock_hass.services.async_register.call_count == 13
 
     def test_idempotent(self, mock_hass):
         """Second call skips registration (has_service returns True)."""
@@ -758,6 +758,36 @@ async def test_send_notification_timeout_passthrough(mock_hass, mock_nav, mock_e
         image="",
         camera="",
     )
+
+
+@pytest.mark.asyncio
+async def test_dismiss_notification_hands_the_title_to_the_controller(
+    mock_hass, mock_nav, mock_esphome_ctrl
+):
+    app = _make_app(mock_nav, mock_esphome_ctrl)
+    notif_ctrl = MagicMock()
+    app.controller["notification"] = notif_ctrl
+    mock_hass.data[DOMAIN] = {"entry_1": {"dev": app}}
+
+    from custom_components.nspanel_haui.services.panels import _handle_dismiss_notification
+
+    call = MagicMock()
+    call.data = {"title": "Deck heating paused"}
+
+    await _handle_dismiss_notification(mock_hass, call)
+
+    notif_ctrl.dismiss_notifications.assert_called_once_with("Deck heating paused")
+    mock_nav.close_panel.assert_not_called()
+
+
+def test_dismiss_notification_schema_requires_a_title():
+    from custom_components.nspanel_haui.services.schemas import (
+        SERVICE_DISMISS_NOTIFICATION_SCHEMA,
+    )
+
+    assert SERVICE_DISMISS_NOTIFICATION_SCHEMA({"title": "Door"})["device"] is None
+    with pytest.raises(vol.Invalid):
+        SERVICE_DISMISS_NOTIFICATION_SCHEMA({})
 
 
 def test_send_notification_schema_accepts_a_timeout():

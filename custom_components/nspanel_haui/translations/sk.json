@@ -159,6 +159,20 @@
         }
       }
     },
+    "dismiss_notification": {
+      "name": "Zrušiť oznámenie",
+      "description": "Zruší čakajúce oznámenia s týmto názvom, ako by to urobilo tlačidlo Zrušiť v okne. Zobrazené oznámenie sa zatvorí; ostatné okná zostanú.",
+      "fields": {
+        "device": {
+          "name": "Zariadenie",
+          "description": "Cieľové zariadenie NSPanel. Ak sa vynechá, platí pre všetky zariadenia."
+        },
+        "title": {
+          "name": "Názov",
+          "description": "Presný názov oznámení, ktoré sa majú zrušiť."
+        }
+      }
+    },
     "reset_last_interaction": {
       "name": "Obnoviť poslednú interakciu",
       "description": "Obnoviť časovač nečinnosti panela, akoby sa ho používateľ práve dotkol.",
