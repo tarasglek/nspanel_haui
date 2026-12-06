@@ -630,11 +630,18 @@ class HAUIDevice(HAUIBase):
 
         A visible display leaves on the first touch; a dark one wakes on the
         first and exits on the second.  A hardware button does both in one press.
+        The blank idle page has nothing a blind touch could trigger, so it is
+        left on the first touch even when the display is dark.
         """
         navigation = self.app.controller.get("navigation")
         if navigation is None or not self.sleeping:
             return
         if not navigation.panel:
+            return
+
+        if navigation.panel.get("key") == SysPanelKey.SYS_BLANK:
+            self._first_touch_consumed = False
+            navigation.exit_idle_to_prev_or_home(self.config)
             return
 
         if self.display_visible:

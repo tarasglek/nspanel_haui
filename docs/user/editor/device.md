@@ -172,6 +172,7 @@ A touch or a button press wakes the panel. What happens depends on the state:
 | State | Touch | Hardware button |
 |-------|-------|-----------------|
 | Display off, idle page shown | First touch wakes the display, second touch leaves the idle page | Wakes the display and leaves the idle page |
+| Display off, blank idle page (`sys_blank`) shown | Wakes the display and leaves the idle page | Wakes the display and leaves the idle page |
 | Display on or dimmed, idle page shown | Leaves the idle page | Leaves the idle page |
 | No idle page shown | Wakes the display | Wakes the display |
 

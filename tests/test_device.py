@@ -507,6 +507,31 @@ def test_second_touch_exits():
     assert len(nav.exit_calls) == 1
 
 
+def test_blank_idle_page_exits_on_the_dark_wake_touch():
+    """The blank idle page has no controls, so one touch wakes and leaves it."""
+    device, nav = _wakeup_harness()
+    nav.panel = DummyPanel("blank", key="sys_blank")
+    device._first_touch_consumed = True
+
+    device.process_event(HAUIEvent(ESPEvent.TOUCH_START, "1"))
+
+    assert len(nav.exit_calls) == 1
+    assert device._first_touch_consumed is False
+
+
+def test_blank_idle_page_exits_when_display_on_arrives_before_the_touch():
+    """The firmware's "on" can overtake the touch; the blank page still exits once."""
+    device, nav = _wakeup_harness()
+    nav.panel = DummyPanel("blank", key="sys_blank")
+    device._first_touch_consumed = True
+
+    device.process_event(HAUIEvent(ESPEvent.DISPLAY_STATE, "on"))
+    device.process_event(HAUIEvent(ESPEvent.TOUCH_START, "1"))
+    device.process_event(HAUIEvent(ESPEvent.TOUCH_START, ""))  # poller duplicate
+
+    assert len(nav.exit_calls) == 1
+
+
 def test_dark_wake_touch_and_poller_duplicate_do_not_exit_idle_page():
     """A delayed display-state update and duplicate poller event must not turn
     one dark-screen touch into an idle-page exit; the next real touch does.
